@@ -1,0 +1,85 @@
+main avivity.java
+
+package com.example.menuexample;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.app.AlertDialog;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView helloText;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        helloText = findViewById(R.id.helloText);
+
+        helloText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                String[] menuItems = {"Save", "Delete"};
+
+                AlertDialog.Builder builder =
+                        new AlertDialog.Builder(MainActivity.this);
+
+                builder.setItems(menuItems,
+                        new AlertDialog.OnClickListener() {
+                            @Override
+                            public void onClick(
+                                    android.content.DialogInterface dialog,
+                                    int which) {
+
+                                if (which == 0) {
+                                    Toast.makeText(
+                                            MainActivity.this,
+                                            "Item Saved Successfully",
+                                            Toast.LENGTH_SHORT
+                                    ).show();
+                                }
+
+                                else if (which == 1) {
+                                    Toast.makeText(
+                                            MainActivity.this,
+                                            "Item Deleted Successfully",
+                                            Toast.LENGTH_SHORT
+                                    ).show();
+                                }
+                            }
+                        });
+
+                AlertDialog alertDialog = builder.create();
+                alertDialog.show();
+            }
+        });
+    }
+}
+
+
+activity main.xml
+
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8FC">
+
+    <TextView
+        android:id="@+id/helloText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="Hello World!"
+        android:textSize="16sp"
+        android:textColor="#333333"
+        android:clickable="true"
+        android:focusable="true" />
+
+</RelativeLayout>
